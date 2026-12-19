@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MoCoM project - Deliverable 1: three bus services, both directions, in mixed traffic (no bus lane).
+     #1 C0 <-> C5 (North-South)  every 60 s,  first departure t = 0 s
+     #2 E0 <-> E5 (North-South)  every 180 s, first departure t = 180 s
+     #3 A4 <-> F4 (East-West)    every 300 s, first departure t = 60 s, 20-s stop between B4 and C4
+     Stops are defined in busstops.add.xml. -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="bus" vClass="bus" length="12" maxSpeed="13.89" accel="1.2" decel="4.0" sigma="0.5" color="0,102,204" personCapacity="85"/>
+
+    <!-- Line #1: C0 <-> C5 -->
+    <route id="bus1_S_N" edges="C0C1 C1C2 C2C3 C3C4 C4C5"/>
+    <route id="bus1_N_S" edges="C5C4 C4C3 C3C2 C2C1 C1C0"/>
+    <!-- Line #2: E0 <-> E5 -->
+    <route id="bus2_S_N" edges="E0E1 E1E2 E2E3 E3E4 E4E5"/>
+    <route id="bus2_N_S" edges="E5E4 E4E3 E3E2 E2E1 E1E0"/>
+    <!-- Line #3: A4 <-> F4, stop between B4 and C4 -->
+    <route id="bus3_W_E" edges="A4B4 B4C4 C4D4 D4E4 E4F4">
+        <stop busStop="stop_B4C4" duration="20"/>
+    </route>
+    <route id="bus3_E_W" edges="F4E4 E4D4 D4C4 C4B4 B4A4">
+        <stop busStop="stop_C4B4" duration="20"/>
+    </route>
+
+    <!-- Bus flows, sorted by first departure. Colours: line 1 blue, line 2 red, line 3 green -->
+    <flow id="line1_S_N" color="0,102,204" type="bus" route="bus1_S_N" begin="0"   end="3600" period="60"  line="1" departLane="best"/>
+    <flow id="line1_N_S" color="0,102,204" type="bus" route="bus1_N_S" begin="0"   end="3600" period="60"  line="1" departLane="best"/>
+    <flow id="line3_W_E" color="0,170,0" type="bus" route="bus3_W_E" begin="60"  end="3600" period="300" line="3" departLane="best"/>
+    <flow id="line3_E_W" color="0,170,0" type="bus" route="bus3_E_W" begin="60"  end="3600" period="300" line="3" departLane="best"/>
+    <flow id="line2_S_N" color="220,0,0" type="bus" route="bus2_S_N" begin="180" end="3600" period="180" line="2" departLane="best"/>
+    <flow id="line2_N_S" color="220,0,0" type="bus" route="bus2_N_S" begin="180" end="3600" period="180" line="2" departLane="best"/>
+</routes>

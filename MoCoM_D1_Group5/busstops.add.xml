@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MoCoM project - Deliverable 1: bus stop of line #3, between B4 and C4 (one platform per direction). -->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="stop_B4C4" lane="B4C4_0" startPos="75" endPos="100" name="B4-C4 eastbound"/>
+    <busStop id="stop_C4B4" lane="C4B4_0" startPos="75" endPos="100" name="C4-B4 westbound"/>
+</additional>

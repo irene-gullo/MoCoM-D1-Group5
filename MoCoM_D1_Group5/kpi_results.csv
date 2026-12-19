@@ -1,0 +1,42 @@
+KPI,reference,our_plan,change [%]
+car: arrived trips,6307,6282,-0.4
+car: mean trip duration [s],273.64,284.44,+3.9
+car: mean time loss [s],199.1,209.88,+5.4
+car: mean waiting time [s],150.25,159.81,+6.4
+car: CO2 [kg],3170.03,3263.1,+2.9
+car: NOx [g],1162.71,1199.92,+3.2
+bus: arrived trips,174,174,+0.0
+bus: mean trip duration [s],261.14,257.37,-1.4
+bus: mean time loss [s],186.0,182.17,-2.1
+bus: mean waiting time [s],151.53,147.76,-2.5
+bus: CO2 [kg],331.51,331.52,+0.0
+bus: NOx [g],204.91,202.59,-1.1
+bike: arrived trips,841,842,+0.1
+bike: mean trip duration [s],341.96,310.31,-9.3
+bike: mean time loss [s],160.49,128.83,-19.7
+bike: mean waiting time [s],114.75,86.89,-24.3
+all: teleports,0,5,
+D3: time loss on approaches [veh.h],23.67,24.29,+2.6
+D3: vehicles entering approaches,2043,2170,+6.2
+D3: CO2 on approaches [kg],159.24,183.53,+15.3
+E3: time loss on approaches [veh.h],25.72,22.02,-14.4
+E3: vehicles entering approaches,1500,1413,-5.8
+E3: CO2 on approaches [kg],211.72,187.42,-11.5
+all: car conflicts TTC < 1.5 s,15816,15990,+1.1
+all: car conflicts DRAC > 3.35 m/s2,14163,14475,+2.2
+all: bus conflicts TTC < 1.5 s,541,556,+2.8
+all: bus conflicts DRAC > 3.35 m/s2,491,491,+0.0
+all: bike conflicts TTC < 1.5 s,1981,1879,-5.1
+all: bike conflicts DRAC > 3.35 m/s2,667,626,-6.1
+D3: car conflicts TTC < 1.5 s,793,748,-5.7
+D3: car conflicts DRAC > 3.35 m/s2,605,569,-6.0
+D3: bus conflicts TTC < 1.5 s,0,0,
+D3: bus conflicts DRAC > 3.35 m/s2,0,0,
+D3: bike conflicts TTC < 1.5 s,235,172,-26.8
+D3: bike conflicts DRAC > 3.35 m/s2,73,62,-15.1
+E3: car conflicts TTC < 1.5 s,803,780,-2.9
+E3: car conflicts DRAC > 3.35 m/s2,781,734,-6.0
+E3: bus conflicts TTC < 1.5 s,13,20,+53.8
+E3: bus conflicts DRAC > 3.35 m/s2,12,15,+25.0
+E3: bike conflicts TTC < 1.5 s,0,0,
+E3: bike conflicts DRAC > 3.35 m/s2,0,0,
