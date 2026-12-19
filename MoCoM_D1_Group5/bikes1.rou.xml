@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MoCoM project - Deliverable 1: stochastic flow of cyclists on the bike lanes of axes B and D.
+     Poisson process in each direction: period="exp(rate)" = exponential headways (mean 1/rate).
+     Rate per 12-minute period: 0.04 - 0.07 - 0.10 - 0.07 - 0.04 bike/s.
+     DEFAULT_BIKETYPE = built-in SUMO bicycle type (vClass="bicycle"). -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Routes: whole axis, both directions (B0/D0 = south, B5/D5 = north) -->
+    <route id="bike_B_NS" edges="B5B4 B4B3 B3B2 B2B1 B1B0"/>
+    <route id="bike_B_SN" edges="B0B1 B1B2 B2B3 B3B4 B4B5"/>
+    <route id="bike_D_NS" edges="D5D4 D4D3 D3D2 D2D1 D1D0"/>
+    <route id="bike_D_SN" edges="D0D1 D1D2 D2D3 D3D4 D4D5"/>
+    <!-- Flows (sorted by begin time) -->
+    <!-- 0-12 min: 0.04 bike/s per direction -->
+    <flow id="bike_B_NS_p1" type="DEFAULT_BIKETYPE" begin="0" end="720" period="exp(0.04)" route="bike_B_NS"/>
+    <flow id="bike_B_SN_p1" type="DEFAULT_BIKETYPE" begin="0" end="720" period="exp(0.04)" route="bike_B_SN"/>
+    <flow id="bike_D_NS_p1" type="DEFAULT_BIKETYPE" begin="0" end="720" period="exp(0.04)" route="bike_D_NS"/>
+    <flow id="bike_D_SN_p1" type="DEFAULT_BIKETYPE" begin="0" end="720" period="exp(0.04)" route="bike_D_SN"/>
+    <!-- 12-24 min: 0.07 bike/s per direction -->
+    <flow id="bike_B_NS_p2" type="DEFAULT_BIKETYPE" begin="720" end="1440" period="exp(0.07)" route="bike_B_NS"/>
+    <flow id="bike_B_SN_p2" type="DEFAULT_BIKETYPE" begin="720" end="1440" period="exp(0.07)" route="bike_B_SN"/>
+    <flow id="bike_D_NS_p2" type="DEFAULT_BIKETYPE" begin="720" end="1440" period="exp(0.07)" route="bike_D_NS"/>
+    <flow id="bike_D_SN_p2" type="DEFAULT_BIKETYPE" begin="720" end="1440" period="exp(0.07)" route="bike_D_SN"/>
+    <!-- 24-36 min: 0.1 bike/s per direction -->
+    <flow id="bike_B_NS_p3" type="DEFAULT_BIKETYPE" begin="1440" end="2160" period="exp(0.1)" route="bike_B_NS"/>
+    <flow id="bike_B_SN_p3" type="DEFAULT_BIKETYPE" begin="1440" end="2160" period="exp(0.1)" route="bike_B_SN"/>
+    <flow id="bike_D_NS_p3" type="DEFAULT_BIKETYPE" begin="1440" end="2160" period="exp(0.1)" route="bike_D_NS"/>
+    <flow id="bike_D_SN_p3" type="DEFAULT_BIKETYPE" begin="1440" end="2160" period="exp(0.1)" route="bike_D_SN"/>
+    <!-- 36-48 min: 0.07 bike/s per direction -->
+    <flow id="bike_B_NS_p4" type="DEFAULT_BIKETYPE" begin="2160" end="2880" period="exp(0.07)" route="bike_B_NS"/>
+    <flow id="bike_B_SN_p4" type="DEFAULT_BIKETYPE" begin="2160" end="2880" period="exp(0.07)" route="bike_B_SN"/>
+    <flow id="bike_D_NS_p4" type="DEFAULT_BIKETYPE" begin="2160" end="2880" period="exp(0.07)" route="bike_D_NS"/>
+    <flow id="bike_D_SN_p4" type="DEFAULT_BIKETYPE" begin="2160" end="2880" period="exp(0.07)" route="bike_D_SN"/>
+    <!-- 48-60 min: 0.04 bike/s per direction -->
+    <flow id="bike_B_NS_p5" type="DEFAULT_BIKETYPE" begin="2880" end="3600" period="exp(0.04)" route="bike_B_NS"/>
+    <flow id="bike_B_SN_p5" type="DEFAULT_BIKETYPE" begin="2880" end="3600" period="exp(0.04)" route="bike_B_SN"/>
+    <flow id="bike_D_NS_p5" type="DEFAULT_BIKETYPE" begin="2880" end="3600" period="exp(0.04)" route="bike_D_NS"/>
+    <flow id="bike_D_SN_p5" type="DEFAULT_BIKETYPE" begin="2880" end="3600" period="exp(0.04)" route="bike_D_SN"/>
+</routes>
